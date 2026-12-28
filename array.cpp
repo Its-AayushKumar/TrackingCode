@@ -1,43 +1,65 @@
 #include <iostream>
 using namespace std;
 
-int stack[100], n = 100, top = -1;
+#define MAX 5
+int q[MAX];
+int front = -1, rear = -1;
 
-void push(int val)
+void enqueue(int x)
 {
-    if (top >= n)
+    if (rear == MAX - 1)
     {
-        cout << "Stack overflow" << endl;
+        cout << "Queue Overflow\n";
+        return;
     }
-    else
-    {
-        top++;
-        stack[top] = val;
-    }
+    if (front == -1)
+        front = 0;
+    rear++;
+    q[rear] = x;
 }
-void pop()
-    {
-        if (top <= -1)
-            cout << "Stack underflow " << endl;
-        else
-        {
-            cout << stack[top]<<endl;
-            top--;
-        }
-    }
 
-void display(){
-    for (int i = top ; i >= 0; i--){
-        cout<<stack[i]<<endl;
+void dequeue()
+{
+    if (front == -1)
+    {
+        cout << "Queue Underflow\n";
+        return;
     }
+    cout << "Removed " << q[front] << "\n";
+    front++;
+    if (front > rear)
+        front = rear = -1;
 }
+
+void display()
+{
+    if (front == -1)
+    {
+        cout << "Queue Empty\n";
+        return;
+    }
+    for (int i = front; i <= rear; i++)
+        cout << q[i] << " ";
+    cout << "\n";
+}
+
 int main()
 {
-push(10);
-push(11);
-push(12);
-push(13);
-pop();
-display();
+    int ch, x;
+    do
+    {
+        cout << "\n1.Enqueue 2.Dequeue 3.Display 4.Exit\n";
+        cin >> ch;
+        if (ch == 1)
+        {
+            cout << "Value: ";
+            cin >> x;
+            enqueue(x);
+        }
+        else if (ch == 2)
+            dequeue();
+        else if (ch == 3)
+            display();
+    } while (ch != 4);
     return 0;
 }

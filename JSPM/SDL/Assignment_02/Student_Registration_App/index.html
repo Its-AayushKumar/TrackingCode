@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Registration System</h1>
+
+        <!-- Registration Form -->
+        <form id="studentForm">
+
+            <input type="text" id="name" placeholder="Enter Student Name" required>
+
+            <input type="email" id="email" placeholder="Enter Email Address" required>
+
+            <input type="text" id="rollNo" placeholder="Enter Roll Number" required>
+
+            <select id="course" required>
+                <option value="">Select Course</option>
+                <option value="Computer Engineering">
+                    Computer Engineering
+                </option>
+                <option value="Information Technology">
+                    Information Technology
+                </option>
+                <option value="CSBS">CSBS</option>
+            </select>
+
+            <button type="submit">Register Student</button>
+
+        </form>
+
+        <!-- Search Student -->
+        <h2>Registered Students</h2>
+
+        <input type="text" id="search" placeholder="Search by student name...">
+
+        <!-- Student Records -->
+        <div id="studentList"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
